@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AUTOLAB | PREMIUM DETAILING</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght=300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #000; color: #fff; margin: 0; overflow-x: hidden; scroll-behavior: smooth; }
+        .video-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; object-fit: cover; }
+        .video-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,20,70,0.65), #000 85%); z-index: -1; }
+        
+        .text-neon-blue { color: #0055ff; }
+        .bg-neon-blue { background-color: #0055ff; }
+        
+        /* Верхняя панель */
+        .top-bar { position: fixed; top: 15px; right: 15px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .contact-unit { display: flex; align-items: center; gap: 10px; }
+        .phone-top { background: rgba(0, 85, 255, 0.2); border: 1px solid rgba(0, 85, 255, 0.4); padding: 6px 12px; border-radius: 8px; backdrop-filter: blur(10px); font-size: 10px; font-weight: 800; letter-spacing: 1px; color: #fff; }
+        .social-mini { display: flex; gap: 12px; background: rgba(0,0,0,0.6); padding: 8px 15px; border-radius: 10px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .social-mini a { color: #fff; font-size: 16px; }
+
+        .lang-toggle { display: flex; border: 1px solid #0055ff; border-radius: 10px; overflow: hidden; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); }
+        .lang-btn { padding: 8px 12px; font-size: 10px; cursor: pointer; color: #fff; font-weight: 800; }
+        .lang-btn.active { background: #0055ff; }
+
+        .hero-title { font-weight: 900; letter-spacing: -0.02em; line-height: 0.95; text-transform: uppercase; }
+        .hero-subtitle { font-weight: 800; letter-spacing: 0.25em; text-transform: uppercase; color: #0055ff; border-top: 1px solid rgba(0,85,255,0.3); padding-top: 20px; width: 100%; }
+
+        /* Сетка галереи без текста */
+        .grid-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .gallery-item { border-radius: 15px; overflow: hidden; border: 1px solid rgba(0,85,255,0.2); aspect-ratio: 1/1; box-shadow: 0 8px 15px rgba(0,0,0,0.5); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+        .gallery-item:active img { transform: scale(1.1); }
+
+        .service-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(0, 85, 255, 0.2); border-left: 5px solid #0055ff; backdrop-filter: blur(8px); transition: 0.2s; }
+        .service-card:active { transform: scale(0.97); background: rgba(0, 85, 255, 0.1); }
+        
+        .detail-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(0,85,255,0.1); border-radius: 18px; padding: 20px; margin-bottom: 12px; }
+        .detail-item h3 { font-weight: 800; color: #0055ff; text-transform: uppercase; font-size: 14px; margin-bottom: 10px; }
+
+        .why-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 85, 255, 0.3); border-radius: 20px; padding: 25px; }
+        .why-item { display: flex; align-items: center; gap: 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; }
+        
+        .pulse-btn { animation: pulse-blue 2.5s infinite; }
+        @keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(0, 85, 255, 0.6); } 70% { box-shadow: 0 0 0 15px rgba(0, 85, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 85, 255, 0); } }
+
+        /* --- СТИЛИ ДЛЯ ПЛАВНОГО ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ --- */
+        .hidden-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            visibility: hidden;
+        }
+
+        .show-element {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="main-bg.jpg" alt="" class="video-bg">
+    
+    <div class="video-overlay"></div>
+
+    <div class="top-bar">
+        <div class="contact-unit">
+            <a href="tel:+998900100082" class="phone-top">+998 90 010 00 82</a>
+            <div class="social-mini">
+                <a href="https://instagram.com/autolab.uz" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://t.me/+998900100082" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+            </div>
+        </div>
+        <div class="lang-toggle">
+            <div id="btn-ru" class="lang-btn active" onclick="setLang('ru')">RU</div>
+            <div id="btn-uz" class="lang-btn" onclick="setLang('uz')">UZ</div>
+        </div>
+    </div>
+
+    <header class="pt-32 flex flex-col items-center px-8 text-center hidden-element shadow-text">
+        <img src="logo.png" alt="AUTOLAB" class="w-[70%] max-w-[260px] mb-8">
+        <h1 id="main-title" class="hero-title text-4xl">ЛАБОРАТОРИЯ<br><span class="text-neon-blue">ЗАЩИТЫ</span></h1>
+        <div class="hero-subtitle text-[13px] mt-6" id="sub-title">№1 ПО ОКЛЕЙКЕ В УЗБЕКИСТАНЕ</div>
+    </header>
+
+    <main class="px-6 pb-48 mt-20 max-w-md mx-auto">
+        
+        <div id="services-list" class="space-y-4 mb-20"></div>
+
+        <h2 id="desc-title" class="font-bold text-center text-neon-blue mb-8 text-xs tracking-[0.3em] uppercase hidden-element">ПОДРОБНО ОБ УСЛУГАХ</h2>
+        <div id="details-container" class="mb-20"></div>
+
+        <h2 id="clients-title" class="font-bold text-center text-neon-blue mb-8 text-xs tracking-[0.3em] uppercase hidden-element">НАШИ КЛИЕНТЫ</h2>
+        <div class="grid-gallery mb-20">
+            <div class="gallery-item hidden-element"><img src="X5.jpg"></div>
+            <div class="gallery-item hidden-element"><img src="zeekr.jpg"></div>
+            <div class="gallery-item hidden-element"><img src="DENZA.jpg"></div>
+            <div class="gallery-item hidden-element"><img src="TOYOTA.jpg"></div>
+            <div class="gallery-item hidden-element"><img src="GLS.jpg"></div>
+            <div class="gallery-item hidden-element"><img src="X7.jpg"></div>
+            <div class="gallery-item hidden-element"><img src="G63.jpg"></div>
+            <div class="gallery-item hidden-element"><img src="G90.jpg"></div>
+        </div>
+
+        <h2 id="why-title" class="font-bold text-center text-neon-blue mb-8 text-xs tracking-[0.3em] uppercase hidden-element">ПОЧЕМУ МЫ?</h2>
+        <div class="why-box mb-24 hidden-element">
+            <div class="why-item"><i class="fa-solid fa-user-shield text-neon-blue"></i> <span id="w1">СЕРТИФИЦИРОВАННЫЕ МАСТЕРА</span></div>
+            <div class="why-item"><i class="fa-solid fa-star text-neon-blue"></i> <span id="w2">ЭКСКЛЮЗИВНЫЕ ДИСТРИБЬЮТОРЫ</span></div>
+            <div class="why-item"><i class="fa-solid fa-award text-neon-blue"></i> <span id="w3">CERTIFIED PRO</span></div>
+            <div class="mt-6 pt-6 border-t border-white/10 flex flex-col items-center">
+                <span id="w4" class="text-[10px] opacity-50 mb-1">ОБСЛУЖЕНО БОЛЕЕ</span>
+                <span class="text-3xl font-black text-neon-blue">3000+ АВТО</span>
+            </div>
+        </div>
+
+        <footer class="text-center pb-10 hidden-element">
+            <a href="http://maps.google.com/?q=Asalobod+2,+14Б,+Tashkent" target="_blank" class="inline-flex flex-col items-center gap-2 group">
+                <i class="fa-solid fa-location-dot text-neon-blue text-xl group-active:scale-125 transition"></i>
+                <p id="addr" class="text-[10px] tracking-[0.3em] uppercase opacity-60 font-bold">АСАЛОБОД 2, 14Б, ТАШКЕНТ</p>
+            </a>
+        </footer>
+    </main>
+
+    <div class="fixed bottom-0 left-0 w-full p-6 z-[100] bg-gradient-to-t from-black via-black to-transparent">
+        <div class="flex gap-4 max-w-md mx-auto">
+            <a href="tel:+998900100082" id="btn-call" class="flex-1 bg-white text-black py-5 rounded-2xl flex items-center justify-center font-black text-[12px] uppercase active:scale-95 transition">ЗВОНОК</a>
+            <a href="https://t.me/+998900100082" class="flex-1 bg-neon-blue text-white py-5 rounded-2xl flex items-center justify-center font-black text-[12px] uppercase pulse-btn active:scale-95 transition">TELEGRAM</a>
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            ru: {
+                main: "ЛАБОРАТОРИЯ<br><span class='text-neon-blue'>ЗАЩИТЫ</span>", sub: "№1 ПО ОКЛЕЙКЕ В УЗБЕКИСТАНЕ", 
+                desc: "ПОДРОБНО ОБ УСЛУГАХ", clients: "НАШИ КЛИЕНТЫ", why: "ПОЧЕМУ МЫ?",
+                addr: "АСАЛОБОД 2, 14Б, ТАШКЕНТ", call: "ЗВОНОК",
+                w1: "СЕРТИФИЦИРОВАННЫЕ МАСТЕРА", w2: "ЭКСКЛЮЗИВНЫЕ ДИСТРИБЬЮТОРЫ", w3: "CERTIFIED PRO", w4: "ОБСЛУЖЕНО БОЛЕЕ",
+                services: [
+                    { t: "ТОНИРОВКА PicoEdge", s: "PREMIUM MATERIAL", d: "Технология PicoEdge обеспечивает идеальный срез. Пленка задерживает 99% УФ-излучения." },
+                    { t: "БРОНЕПЛЕНКА PPF", s: "ЗАЩИТА КУЗОВА", d: "Полиуретановая броня от сколов и царапин с эффектом самовосстановления." },
+                    { t: "ЛОБОВОЕ СТЕКЛО", s: "АНТИГРАВИЙ", d: "Защита стекла от летящих камней и пескоструя. Предотвращает трещины." },
+                    { t: "ЗАЩИТА ИНТЕРЬЕРА", s: "ГЛЯНЕЦ И ЭКРАНЫ", d: "Защита всех глянцевых элементов салона и мониторов от царапин." },
+                    { t: "КЕРАМИКА / ПОЛИРОВКА", s: "БЛЕСК И ГИДРОФОБ", d: "Восстановление глубины цвета и создание водоотталкивающего слоя." },
+                    { t: "ДЕТЕЙЛИНГ САЛОНА", s: "ХИМЧИСТКА", d: "Профессиональная глубокая чистка салона премиальными средствами." }
+                ]
+            },
+            uz: {
+                main: "HIMOYA<br><span class='text-neon-blue'>LABORATORIYASI</span>", sub: "O'ZBEKISTONDA OKLEYKA BO'YICHA №1", 
+                desc: "XIZMATLAR HAQIDA BATAFSIL", clients: "MIJOZLARIMIZ", why: "NEGA BIZ?",
+                addr: "ASALOBOD 2, 14B, TOSHKENT", call: "QO'NG'IROQ",
+                w1: "SERTIFIKATLANGAN USTALAR", w2: "EKSKLUZIV DISTRIBYUTORLAR", w3: "CERTIFIED PRO", w4: "XIZMAT KO'RSATILDI",
+                services: [
+                    { t: "PicoEdge TONIROVKA", s: "PREMIUM MATERIAL", d: "PicoEdge texnologiyasi quyoshdan maksimal himoyani ta'minlaydi." },
+                    { t: "PPF BRONEPLYONKA", s: "KUZOV HIMOYASI", d: "Yuqori sifatli poliuretan kuzovni toshлардан ishonchli himoya qiladi." },
+                    { t: "OLD OYNA HIMOYASI", s: "ANTIGRAVIY", d: "Old oynani toshlar zarbidan va yorilishdan saqlaydigan himoya." },
+                    { t: "INTERYER HIMOYASI", s: "GLYANETS VA EKRANLAR", d: "Salon qismlarini chizilishdan himoya qilish." },
+                    { t: "KERAMIKA / POLIROVKA", s: "YALTIRASH VA GIDROFOB", d: "Kuzov yaltirashi va suv qaytarish xususiyatini oshirish." },
+                    { t: "SALON DETEYLINGI", s: "XIMCHISTKA", d: "Salonni premium vositalar bilan professional tozalash." }
+                ]
+            }
+        };
+
+        function setLang(lang) {
+            const l = content[lang];
+            document.getElementById('main-title').innerHTML = l.main;
+            document.getElementById('sub-title').innerText = l.sub;
+            document.getElementById('desc-title').innerText = l.desc;
+            document.getElementById('clients-title').innerText = l.clients;
+            document.getElementById('why-title').innerText = l.why;
+            document.getElementById('addr').innerText = l.addr;
+            document.getElementById('btn-call').innerText = l.call;
+            document.getElementById('w1').innerText = l.w1;
+            document.getElementById('w2').innerText = l.w2;
+            document.getElementById('w3').innerText = l.w3;
+            document.getElementById('w4').innerText = l.w4;
+
+            const sl = document.getElementById('services-list');
+            const dc = document.getElementById('details-container');
+            sl.innerHTML = ''; dc.innerHTML = '';
+
+            l.services.forEach((s, i) => {
+                sl.innerHTML += `<div class="service-card p-5 rounded-2xl flex justify-between items-center hidden-element" onclick="document.getElementById('det-${i}').scrollIntoView({behavior:'smooth'})"><div><h3 class="font-bold text-[12px] text-neon-blue uppercase">${s.t}</h3><p class="text-[9px] opacity-60 mt-1 uppercase font-semibold">${s.s}</p></div><span class="text-[11px] text-neon-blue/20 font-black">0${i+1}</span></div>`;
+                dc.innerHTML += `<div class="detail-item hidden-element" id="det-${i}"><h3 class="font-bold text-[13px] text-neon-blue uppercase mb-2">${s.t}</h3><p class="text-[11px] opacity-80 leading-relaxed">${s.d}</p></div>`;
+            });
+
+            document.getElementById('btn-ru').className = `lang-btn ${lang==='ru'?'active':''}`;
+            document.getElementById('btn-uz').className = `lang-btn ${lang==='uz'?'active':''}`;
+
+            startObserver();
+        }
+
+        function startObserver() {
+            const hiddenElements = document.querySelectorAll('.hidden-element');
+            const observerOptions = {
+                root: null,
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show-element');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            hiddenElements.forEach(el => observer.observe(el));
+        }
+
+        setLang('ru');
+    </script>
+</body>
+</html>
